@@ -110,6 +110,7 @@ export const weddingEvents = [
     venue: "Parish of the Immaculate Heart of Mary",
     address: "Daang Bakal Road, Brgy. Dela Paz, Antipolo City",
     location: "Antipolo, Rizal",
+    coordinates: { latitude: 14.5973222, longitude: 121.160498 },
     date: "April 23, 2027",
     time: "1:30 p.m.",
     notes: "Please arrive at least 15 minutes early to ensure a smooth start to the ceremony.",
@@ -125,126 +126,13 @@ export const weddingEvents = [
     venue: "The Garden Hive Events Place",
     address: "The Citywalk Bldg. ML Quezon St. Ext. Brgy San Roque, Antipolo City 1870",
     location: "Antipolo, Rizal",
+    coordinates: { latitude: 14.572089, longitude: 121.1773646 },
     date: "April 23, 2027",
     time: "3:30 p.m.",
     notes:
       "Please enjoy cocktail hours. We prepared food and drinks for everyone. Kindly RSVP to help us plan accordingly.",
     mapUrl:
       process.env.NEXT_PUBLIC_RECEPTION_MAP_URL || "https://maps.app.goo.gl/g5DfCtYthcWQqNfG9",
-  },
-];
-
-export interface EntourageMember {
-  name: string;
-  role?: string;
-}
-
-export interface EntourageGroup {
-  title: string;
-  members: EntourageMember[];
-}
-
-export interface EntourageCategory {
-  id: string;
-  title: string;
-  groups: EntourageGroup[];
-}
-
-export const entourage: EntourageCategory[] = [
-  {
-    id: "invitation-page-one",
-    title: "With the Blessing of Our Families",
-    groups: [
-      {
-        title: "Parents of the Groom",
-        members: [{ name: "Juliben Empleo" }, { name: "Jomely Viente" }],
-      },
-      {
-        title: "Parents of the Bride",
-        members: [{ name: "Roy Gayapanao" }, { name: "Jocelyn Gayapanao" }],
-      },
-      {
-        title: "Male Principal Sponsors",
-        members: [
-          { name: "Mr. Henry Cabatay" },
-          { name: "Mr. Ariel Rubidy" },
-          { name: "Mr. Rowel Ramirez" },
-          { name: "Mr. Michael Clemente" },
-          { name: "To be announced" },
-          { name: "To be announced" },
-        ],
-      },
-      {
-        title: "Female Principal Sponsors",
-        members: [
-          { name: "Mrs. Nercylla Saquilayan" },
-          { name: "Mrs. Maximiana Delina" },
-          { name: "Mrs. Jovelyn Ramirez" },
-          { name: "Mrs. Misal Pardinez" },
-          { name: "Mrs. Neneth Cabatay" },
-          { name: "To be announced" },
-        ],
-      },
-    ],
-  },
-  {
-    id: "invitation-page-two",
-    title: "Our Beloved Entourage",
-    groups: [
-      {
-        title: "Best Man",
-        members: [{ name: "Jake Balbalec" }],
-      },
-      {
-        title: "Matron of Honor",
-        members: [{ name: "Dianne Dela Cruz" }],
-      },
-      {
-        title: "Maid of Honor",
-        members: [{ name: "Sheila Mae Espinosa" }],
-      },
-      {
-        title: "Groomsmen",
-        members: [
-          { name: "Rusty Gayapanao" },
-          { name: "John Royce Gayapanao" },
-          { name: "Lenj Jesther Magsino" },
-          { name: "Jerome Dela Cruz" },
-          { name: "Jhasper Kim Ramirez" },
-          { name: "Leo Neil Famadico" },
-          { name: "Carlo Aportadera" },
-          { name: "Karl Chester Aguas" },
-          { name: "John Stephen Viente" },
-        ],
-      },
-      {
-        title: "Bridesmaids",
-        members: [
-          { name: "Freah Julia Empleo" },
-          { name: "Rizzalou Gayapanao" },
-          { name: "Rowena De Guzman" },
-          { name: "Aileen Rubidy" },
-          { name: "Jhayra Kate Ramirez" },
-          { name: "Desiree Ann Dichoso" },
-          { name: "Leslie Navarro" },
-          { name: "Christine Amiel Guirre" },
-          { name: "Janine Prado" },
-          { name: "Kathlene Damolo" },
-        ],
-      },
-      { title: "Ring Bearer", members: [{ name: "Tobias Jinn Dela Cruz" }] },
-      { title: "Coin Bearer", members: [{ name: "Ethan Salvador" }] },
-      { title: "Bible Bearer", members: [{ name: "Light Russen Gayapanao" }] },
-      { title: "Herald Bearer", members: [{ name: "Rizz Thea Gayapanao" }] },
-      {
-        title: "Flower Girls",
-        members: [
-          { name: "Gianna Serene Gayapanao" },
-          { name: "Gianna Nicole Saquilayan" },
-          { name: "Gabrielle Ann Dichoso" },
-        ],
-      },
-    ],
   },
 ];
 

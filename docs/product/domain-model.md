@@ -6,7 +6,7 @@
 - **Wish**: a guest name and message, browser-token ownership, and timezone-aware creation/update timestamps.
 - **Prayer**: a wish or prayer written in the message text.
 - **Wedding event**: April 23, 2027; schedule details are to be announced.
-- **Venue**: Antipolo, Rizal; name and address to be announced.
+- **Venue**: Ceremony at Parish of the Immaculate Heart of Mary, Daang Bakal Road, Brgy. Dela Paz, Antipolo City; reception at The Garden Hive Events Place, The Citywalk Bldg. ML Quezon St. Ext. Brgy San Roque, Antipolo City 1870. Map coordinates come from the supplied Google Maps pins.
 - **Entourage member**: role and name (to be announced).
 - **Gift information**: to be announced.
 - **Gallery item**: a future photo or current illustrative placeholder.

@@ -19,13 +19,11 @@ export function FriendlyReminders() {
             <p>{friendlyReminders.adultsOnly}</p>
           </article>
         </Reveal>
-        <Reveal delay={70}>
-          <article className="friendly-reminder-card">
+        <Reveal className="friendly-gift-reminder" delay={70}>
+          <article className="friendly-reminder-card friendly-gift-reminder-card">
             <h3 className="display">Gifts</h3>
             <p>{friendlyReminders.gifts}</p>
-            <div className="tone-light friendly-gift-details">
-              <GiftSection inline />
-            </div>
+            <GiftSection inline />
           </article>
         </Reveal>
         <Reveal delay={140}>

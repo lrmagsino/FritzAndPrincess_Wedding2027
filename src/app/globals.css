@@ -632,31 +632,154 @@ html[data-page-hidden="true"] *::after {
   .rsvp-fallback-link:hover {
     color: var(--color-burgundy-900);
   }
-  .gift-toggle {
-    min-width: min(100%, 18rem);
+  .friendly-gift-reminder {
+    display: grid;
+    justify-items: center;
   }
-  .gift-details {
+  .friendly-gift-reminder-card {
+    width: min(100%, 48rem);
+    text-align: center;
+  }
+  .friendly-gift-reminder-card > p {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+  .gift-details-inline,
+  .gift-details-launch {
+    display: grid;
+    justify-items: center;
     margin-top: 1.25rem;
-    animation: gift-details-reveal 0.4s var(--ease-out) both;
   }
-  .gift-qr-button {
-    display: block;
-    width: min(100%, 22rem);
-    margin: 1.25rem auto 0;
-    padding: 0.5rem;
+  .gift-toggle {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    margin-inline: auto;
+    border-color: var(--color-burgundy-700);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+  }
+  .tone-light .gift-toggle:hover:not(:disabled) {
+    border-color: var(--color-burgundy-800);
+    background: var(--color-warm-white);
+    color: var(--color-burgundy-900);
+  }
+  .gift-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(94vw, 58rem);
+    max-width: none;
+    max-height: min(90dvh, 60rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-burgundy-700);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+    box-shadow: 0 1.5rem 5rem rgb(20 3 8 / 0.35);
+    animation: gift-dialog-enter 240ms var(--ease-out) both;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gift-dialog::backdrop {
+    background: rgb(20 3 8 / 0.76);
+    backdrop-filter: blur(3px);
+    animation: gift-dialog-backdrop-enter 240ms ease-out both;
+  }
+  .gift-dialog.is-closing {
+    animation: gift-dialog-exit 180ms ease-in both;
+  }
+  .gift-dialog.is-closing::backdrop {
+    animation: gift-dialog-backdrop-exit 180ms ease-in both;
+  }
+  .gift-dialog-content {
+    min-width: 0;
+  }
+  .gift-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    border-bottom: 1px solid rgb(74 14 30 / 0.16);
+    background: var(--color-ivory);
+  }
+  .gift-dialog-header .eyebrow {
+    margin: 0;
+    color: var(--color-burgundy-700);
+  }
+  .gift-dialog-header h2 {
+    margin: 0.45rem 0 0;
+    color: var(--color-burgundy-900);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1;
+  }
+  .gift-modal-close-icon {
+    display: grid;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
     border: 1px solid var(--color-silver-400);
     background: var(--color-warm-white);
+    color: var(--color-burgundy-900);
     cursor: pointer;
     transition:
-      transform 0.25s ease,
-      border-color 0.25s ease;
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
   }
-  .gift-qr-button:hover {
-    transform: translateY(-2px);
+  .gift-modal-close-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.7;
+  }
+  .gift-modal-close-icon:hover {
     border-color: var(--color-burgundy-700);
+    background: var(--color-ivory);
   }
-  .gift-qr-button:active {
-    transform: scale(0.98);
+  .gift-dialog-intro {
+    margin: 1.25rem clamp(1.1rem, 3vw, 1.75rem) 0;
+    color: var(--color-silver-600);
+    text-align: center;
+  }
+  .gift-payment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem clamp(1.1rem, 3vw, 1.75rem);
+  }
+  .gift-payment-card {
+    min-width: 0;
+    padding: clamp(0.85rem, 2vw, 1.2rem);
+    border: 1px solid rgb(74 14 30 / 0.2);
+    background: var(--color-warm-white);
+    text-align: center;
+  }
+  .gift-payment-card h3 {
+    margin: 0;
+    color: var(--color-burgundy-800);
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
+  }
+  .gift-payment-instruction {
+    min-height: 3em;
+    margin: 0.55rem 0 0.85rem;
+    color: var(--color-silver-600);
+    font-size: 0.9rem;
+  }
+  .gift-qr-frame {
+    width: min(100%, 22rem);
+    margin-inline: auto;
+    padding: 0.3rem;
+    border: 1px solid var(--color-silver-400);
+    background: #fff;
   }
   .gift-qr-image {
     display: block;
@@ -664,27 +787,50 @@ html[data-page-hidden="true"] *::after {
     height: auto;
   }
   .gift-account-label {
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     color: var(--color-burgundy-700);
     font-size: 0.58rem;
   }
   .gift-account-number {
-    margin: 0.35rem 0 0;
-    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    margin: 0.3rem 0 0;
+    color: var(--color-burgundy-900);
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    letter-spacing: 0.08em;
     user-select: all;
   }
+  .gift-dialog .gift-modal-button {
+    min-height: 2.85rem;
+    padding: 0.7rem 1rem;
+    border-color: var(--color-burgundy-700);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+  .gift-dialog .gift-modal-button:hover:not(:disabled) {
+    border-color: var(--color-burgundy-800);
+    background: var(--color-burgundy-800);
+    color: var(--color-ivory);
+  }
+  .gift-dialog .gift-modal-button:focus-visible,
+  .gift-modal-close-icon:focus-visible,
+  .gift-toggle:focus-visible {
+    outline: 2px solid var(--color-burgundy-700);
+    outline-offset: 3px;
+  }
   .gift-copy-button {
-    margin-top: 1rem;
+    margin-top: 0.8rem;
   }
   .gift-copy-status {
     min-height: 1.7em;
-    margin: 0.75rem 0 0;
+    margin: 0.65rem 0 0;
     color: var(--color-burgundy-700);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
-  .gift-fee-note {
-    margin: 0.25rem 0 0;
-    font-size: 0.82rem;
+  .gift-dialog-footer {
+    display: flex;
+    justify-content: center;
+    padding: 0.25rem clamp(1.1rem, 3vw, 1.75rem) clamp(1.1rem, 3vw, 1.75rem);
   }
 
   /* Ceremony and reception */
@@ -861,7 +1007,10 @@ html[data-page-hidden="true"] *::after {
     align-items: center;
     justify-content: space-between;
     margin-top: 1.4rem;
-    color: var(--color-burgundy-700);
+    padding: 0.72rem 0.8rem;
+    border: 1px solid var(--color-silver-400);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -880,13 +1029,442 @@ html[data-page-hidden="true"] *::after {
   .event-card:hover .event-card-action svg {
     transform: translateX(0.2rem);
   }
-  .event-map-action {
-    width: 100%;
-    margin-top: 0.75rem;
-    min-height: 3rem;
+  .journey-map-panel {
+    display: grid;
+    min-width: 0;
+    gap: 0.65rem;
   }
-  .event-map-action:hover:not(:disabled) {
-    box-shadow: 0 0 1rem rgb(94 20 40 / 0.16);
+  .journey-map-caption,
+  .journey-map-caption > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .journey-map-caption .label {
+    margin: 0;
+    color: var(--color-burgundy-700);
+    font-size: 0.58rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+  .journey-map-caption-note {
+    color: var(--color-silver-600);
+    font-size: 0.72rem;
+  }
+  .journey-map-close {
+    min-height: 2.6rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--color-burgundy-700);
+    background: transparent;
+    color: var(--color-burgundy-700);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .journey-map-close:hover {
+    background: var(--color-burgundy-700);
+    color: var(--color-ivory);
+  }
+  .journey-map-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 10 / 7;
+    min-height: 12rem;
+    overflow: hidden;
+    border: 1px solid rgb(93 95 102 / 0.42);
+    background: var(--color-ivory);
+    isolation: isolate;
+  }
+  .journey-map-panel-expanded .journey-map-stage {
+    aspect-ratio: 1.36;
+    min-height: 17rem;
+    touch-action: none;
+    cursor: grab;
+  }
+  .journey-map-stage.is-dragging {
+    cursor: grabbing;
+  }
+  .journey-map-world {
+    position: absolute;
+    inset: 0;
+    transform-origin: center;
+    transition: transform 280ms var(--ease-out);
+    user-select: none;
+    will-change: transform;
+  }
+  .journey-map-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .journey-map-svg text {
+    fill: #172235;
+    font-family: var(--font-label);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+  .journey-map-route-base {
+    opacity: 0.8;
+  }
+  .journey-map-route-highlight {
+    opacity: 0.9;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-stage {
+    animation: journey-map-unfold 640ms var(--ease-out) both;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-route-wipe {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: journey-map-route-draw 1.4s var(--ease-out) 180ms both;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-landmark-rise {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: journey-map-landmark-arrive 650ms var(--ease-out) 260ms both;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-clouds {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: journey-map-cloud-drift 16s ease-in-out infinite alternate;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-compass-needle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: journey-map-compass-drift 6s ease-in-out infinite alternate;
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-sparkles {
+    animation: journey-map-sparkle 3s ease-in-out infinite alternate;
+  }
+  .journey-map-marker {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    padding: 0.15rem;
+    border: 0;
+    background: transparent;
+    color: #172235;
+    cursor: pointer;
+    font: inherit;
+    transform: translate(-50%, -50%);
+  }
+  .journey-map-marker-pin {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--color-burgundy-700);
+    border-radius: 50% 50% 50% 0;
+    background: var(--color-burgundy-900);
+    color: var(--color-ivory);
+    box-shadow: 0 0.2rem 0.6rem rgb(43 6 16 / 0.22);
+    place-items: center;
+    transform: rotate(-45deg);
+    transition: transform 200ms var(--ease-out);
+  }
+  .journey-map-marker-pin svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    transform: rotate(45deg);
+  }
+  .journey-map-marker-label {
+    padding: 0.12rem 0.35rem;
+    border: 1px solid rgb(23 34 53 / 0.18);
+    background: var(--color-warm-white);
+    color: #172235;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .journey-map-marker:hover .journey-map-marker-pin,
+  .journey-map-marker.is-selected .journey-map-marker-pin {
+    background: var(--color-burgundy-accent);
+    box-shadow: 0 0 0 0.22rem rgb(205 184 154 / 0.58);
+    transform: rotate(-45deg) scale(1.08);
+  }
+  .journey-map-panel[data-motion="on"] .journey-map-marker.is-selected .journey-map-marker-pin {
+    animation: journey-map-pin-pulse 1.8s ease-out infinite;
+  }
+  .journey-map-info-card {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    left: 0.65rem;
+    z-index: 3;
+    max-width: 26rem;
+    max-height: calc(100% - 1.3rem);
+    overflow: auto;
+    padding: 0.85rem;
+    border: 1px solid rgb(93 95 102 / 0.5);
+    background: rgb(251 248 243 / 0.97);
+    color: var(--color-burgundy-900);
+    box-shadow: 0 0.45rem 1.4rem rgb(43 6 16 / 0.16);
+    animation: journey-map-info-arrive 260ms var(--ease-out) both;
+  }
+  .journey-map-info-close {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.35rem;
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid rgb(93 95 102 / 0.5);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-burgundy-900);
+    cursor: pointer;
+    font: inherit;
+    font-size: 1.2rem;
+    line-height: 1;
+    place-items: center;
+  }
+  .journey-map-info-card .label {
+    margin: 0 2.25rem 0.25rem 0;
+    color: var(--color-burgundy-700);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .journey-map-info-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-right: 1.8rem;
+  }
+  .journey-map-info-icon {
+    display: grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    flex: 0 0 1.8rem;
+    border: 1px solid rgb(163 48 74 / 0.32);
+    border-radius: 50%;
+    background: rgb(163 48 74 / 0.08);
+    color: var(--color-burgundy-accent);
+    place-items: center;
+  }
+  .journey-map-info-icon svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+  }
+  .journey-map-info-heading .label {
+    margin: 0 0 0.25rem;
+  }
+  .journey-map-info-card h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .journey-map-info-card p:not(.label) {
+    margin: 0.35rem 0 0;
+    color: var(--color-silver-600);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+  .journey-map-info-card .journey-map-info-meta {
+    color: var(--color-burgundy-700);
+    font-weight: 600;
+  }
+  .journey-map-info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.65rem;
+  }
+  .journey-map-info-actions .btn {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+  .journey-map-info-actions a {
+    color: var(--color-burgundy-700);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .journey-map-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+  .journey-map-selected-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-burgundy-700);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .journey-map-selected-location svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+  .journey-map-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .journey-map-zoom,
+  .journey-map-reset {
+    min-width: 2.65rem;
+    min-height: 2.65rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--color-burgundy-700);
+    background: transparent;
+    color: var(--color-burgundy-700);
+    cursor: pointer;
+    font: inherit;
+  }
+  .journey-map-zoom {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .journey-map-reset {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .journey-map-zoom:hover:not(:disabled),
+  .journey-map-reset:hover {
+    background: var(--color-burgundy-700);
+    color: var(--color-ivory);
+  }
+  .journey-map-zoom:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .event-dialog-map {
+    align-content: start;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border-right: 1px solid rgb(189 191 196 / 0.32);
+    background:
+      linear-gradient(135deg, rgb(205 184 154 / 0.12), transparent 50%), var(--color-ivory);
+    color: var(--color-burgundy-900);
+  }
+  .event-dialog-map .journey-map-stage {
+    aspect-ratio: 1.36;
+    min-height: 17rem;
+  }
+  .event-dialog-map .journey-map-controls {
+    align-items: flex-start;
+  }
+  .event-dialog-map .journey-map-zoom,
+  .event-dialog-map .journey-map-reset {
+    min-height: 2.75rem;
+  }
+  .event-dialog-content {
+    animation: journey-map-details-arrive 480ms var(--ease-out) 220ms both;
+  }
+  @keyframes journey-map-unfold {
+    from {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes journey-map-route-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes journey-map-landmark-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(0.65rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes journey-map-cloud-drift {
+    from {
+      transform: translateX(-0.25rem);
+    }
+    to {
+      transform: translateX(0.45rem);
+    }
+  }
+  @keyframes journey-map-compass-drift {
+    from {
+      transform: rotate(-2deg);
+    }
+    to {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes journey-map-sparkle {
+    from {
+      opacity: 0.48;
+    }
+    to {
+      opacity: 0.95;
+    }
+  }
+  @keyframes journey-map-pin-pulse {
+    0%,
+    100% {
+      opacity: 0.92;
+      transform: rotate(-45deg) scale(1);
+    }
+    55% {
+      opacity: 1;
+      transform: rotate(-45deg) scale(1.12);
+    }
+  }
+  @keyframes journey-map-info-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes journey-map-details-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(0.45rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .rsvp-direct-link:hover {
     box-shadow: 0 0 1rem rgb(244 237 227 / 0.24);
@@ -901,18 +1479,16 @@ html[data-page-hidden="true"] *::after {
     border: 1px solid var(--color-silver-400);
     background: var(--color-burgundy-900);
     color: var(--color-ivory);
+    animation: card-detail-enter 280ms var(--ease-out) both;
   }
   .event-dialog::backdrop {
     background: rgb(20 3 8 / 0.82);
     backdrop-filter: blur(3px);
+    animation: card-detail-backdrop 280ms ease-out both;
   }
   .event-dialog-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-  }
-  .event-image-large {
-    aspect-ratio: 16 / 9;
-    border-bottom-color: var(--line);
   }
   .event-dialog-content {
     padding: clamp(1.25rem, 4vw, 2.5rem);
@@ -962,14 +1538,18 @@ html[data-page-hidden="true"] *::after {
     font-size: 0.65rem;
     letter-spacing: 0.12em;
   }
-  .event-dialog .btn:not(.btn-solid) {
-    border-color: var(--color-silver-300);
-    color: var(--color-ivory);
-  }
-  .event-dialog .btn:not(.btn-solid):hover {
-    border-color: var(--color-ivory);
+  .event-dialog-actions .btn {
+    border-color: var(--color-silver-400);
     background: var(--color-ivory);
     color: var(--color-burgundy-900);
+  }
+  .event-dialog-actions .btn:hover:not(:disabled) {
+    border-color: var(--color-burgundy-700);
+    background: var(--color-warm-white);
+    color: var(--color-burgundy-900);
+  }
+  .event-dialog-actions .btn:focus-visible {
+    outline-color: var(--color-champagne);
   }
   .event-dialog .btn:disabled {
     cursor: not-allowed;
@@ -1108,9 +1688,6 @@ html[data-page-hidden="true"] *::after {
   .entourage-name {
     min-width: 0;
   }
-  .entourage-card-principal-sponsors .entourage-groups {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .entourage-groups-invitation-page-one {
     gap: 0.45rem;
   }
@@ -1127,6 +1704,7 @@ html[data-page-hidden="true"] *::after {
     padding: clamp(0.9rem, 2.5vw, 1.35rem);
   }
   .entourage-secondary-honors,
+  .entourage-secondary-sponsors,
   .entourage-secondary-party,
   .entourage-secondary-bearers {
     display: grid;
@@ -1137,6 +1715,9 @@ html[data-page-hidden="true"] *::after {
   }
   .entourage-secondary-honors .entourage-group-maid-of-honor {
     grid-column: 1 / -1;
+  }
+  .entourage-secondary-sponsors {
+    grid-template-columns: minmax(0, 1fr);
   }
   .entourage-secondary-party {
     grid-template-columns: minmax(0, 1fr);
@@ -1163,9 +1744,6 @@ html[data-page-hidden="true"] *::after {
   }
   .entourage-secondary-flower-girls .entourage-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .entourage-card-secondary-sponsors .entourage-list {
-    gap: 0;
   }
   .entourage-carousel {
     max-width: 52rem;
@@ -1447,6 +2025,237 @@ html[data-page-hidden="true"] *::after {
   }
   .entourage-close:disabled {
     cursor: wait;
+  }
+  .entourage-card-reveal {
+    display: grid;
+    min-width: 0;
+    justify-items: center;
+  }
+  .entourage-invitation-card {
+    display: flex;
+    width: min(100%, 38rem);
+    min-height: 17rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid rgb(189 191 196 / 0.65);
+    background:
+      radial-gradient(ellipse at 50% 34%, rgb(189 191 196 / 0.14), transparent 60%),
+      var(--color-burgundy-800);
+    color: var(--color-ivory);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      transform 0.45s var(--spring),
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+  .entourage-invitation-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-silver-200);
+    background-color: var(--color-burgundy-700);
+  }
+  .entourage-invitation-card:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+  .entourage-invitation-card:focus-visible,
+  .entourage-modal-close-icon:focus-visible,
+  .entourage-dialog-button:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+  .entourage-invitation-kicker {
+    color: var(--color-silver-200);
+    font-size: 0.58rem;
+  }
+  .entourage-invitation-title {
+    font-size: clamp(2.4rem, 7vw, 3.8rem);
+    line-height: 1;
+  }
+  .entourage-invitation-action {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0.4rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-silver-200);
+    color: var(--color-ivory);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease;
+  }
+  .entourage-invitation-action svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+  .entourage-invitation-card:hover .entourage-invitation-action {
+    border-color: var(--color-ivory);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+  }
+  .entourage-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(96vw, 62rem);
+    max-width: none;
+    max-height: min(92dvh, 76rem);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-burgundy-700);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+    box-shadow: 0 1.5rem 5rem rgb(20 3 8 / 0.38);
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+    animation: entourage-dialog-enter 240ms var(--ease-out) both;
+  }
+  .entourage-dialog::backdrop {
+    background: rgb(20 3 8 / 0.78);
+    backdrop-filter: blur(3px);
+    animation: entourage-dialog-backdrop-enter 240ms ease-out both;
+  }
+  .entourage-dialog.is-closing {
+    animation: entourage-dialog-exit 180ms ease-in both;
+  }
+  .entourage-dialog.is-closing::backdrop {
+    animation: entourage-dialog-backdrop-exit 180ms ease-in both;
+  }
+  .entourage-dialog-content {
+    min-width: 0;
+  }
+  .entourage-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border-bottom: 1px solid rgb(74 14 30 / 0.16);
+    background: var(--color-ivory);
+  }
+  .entourage-dialog-header .label {
+    margin: 0;
+    color: var(--color-burgundy-700);
+    font-size: 0.55rem;
+  }
+  .entourage-dialog-header h2 {
+    margin: 0.45rem 0 0;
+    color: var(--color-burgundy-900);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    line-height: 1;
+  }
+  .entourage-modal-close-icon {
+    display: grid;
+    width: 2.85rem;
+    min-width: 2.85rem;
+    height: 2.85rem;
+    place-items: center;
+    border: 1px solid var(--color-silver-400);
+    background: var(--color-warm-white);
+    color: var(--color-burgundy-900);
+    cursor: pointer;
+  }
+  .entourage-modal-close-icon:hover {
+    border-color: var(--color-burgundy-700);
+    background: var(--color-ivory);
+  }
+  .entourage-modal-close-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 1.7;
+  }
+  .entourage-image-stage {
+    display: grid;
+    min-width: 0;
+    padding: clamp(0.65rem, 2vw, 1.25rem);
+    place-items: center;
+    touch-action: pan-y;
+  }
+  .entourage-invitation-image {
+    display: block;
+    width: min(100%, 48rem);
+    height: auto;
+    max-height: none;
+    margin-inline: auto;
+    border: 1px solid rgb(74 14 30 / 0.2);
+    background: #fff;
+    box-shadow: 0 0.6rem 1.8rem rgb(20 3 8 / 0.16);
+    object-fit: contain;
+    animation: entourage-page-enter 220ms ease-out both;
+  }
+  .entourage-dialog-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem clamp(0.65rem, 2vw, 1.25rem);
+    border-top: 1px solid rgb(74 14 30 / 0.16);
+    background: var(--color-ivory);
+  }
+  .entourage-dialog .entourage-dialog-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.6rem clamp(0.35rem, 1vw, 0.85rem);
+    border-color: var(--color-burgundy-700);
+    background: var(--color-ivory);
+    color: var(--color-burgundy-900);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+  .entourage-dialog .entourage-dialog-button:hover:not(:disabled) {
+    border-color: var(--color-burgundy-800);
+    background: var(--color-burgundy-800);
+    color: var(--color-ivory);
+  }
+  .entourage-dialog .entourage-dialog-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+  }
+  .entourage-dialog-button svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+  .entourage-page-count {
+    color: var(--color-burgundy-700);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .entourage-dialog .entourage-exit-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: auto;
+    min-width: 10rem;
   }
   .airplane-flight-overlay:popover-open {
     position: fixed;
@@ -2207,9 +3016,87 @@ html[data-page-hidden="true"] *::after {
     border: 1px solid var(--color-silver-400);
     background: var(--color-burgundy-900);
     color: var(--color-ivory);
+    animation: card-detail-enter 280ms var(--ease-out) both;
   }
   dialog.lightbox::backdrop {
     background: rgb(20 3 8 / 0.82);
+    animation: card-detail-backdrop 280ms ease-out both;
+  }
+
+  [data-card-transition]:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 4px;
+  }
+  .tone-light [data-card-transition]:focus-visible {
+    outline-color: var(--color-burgundy-700);
+  }
+  .card-transition-overlay {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .card-transition-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(20 3 8 / 0.48);
+  }
+  .card-transition-context {
+    display: contents;
+  }
+  .card-transition-clone {
+    position: fixed !important;
+    z-index: 1;
+    box-sizing: border-box;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: clip;
+    transform-origin: top left;
+    pointer-events: none;
+    box-shadow:
+      0 0 0 1px rgb(214 215 218 / 0.48),
+      0 0 2rem rgb(163 48 74 / 0.28),
+      0 1.25rem 3rem rgb(0 0 0 / 0.32);
+    will-change: transform, opacity;
+  }
+  .card-transition-clone::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 34%,
+      rgb(244 237 227 / 0.2) 50%,
+      transparent 66%
+    );
+    content: "";
+    pointer-events: none;
+    transform: translateX(-120%);
+    animation: card-transition-sheen 620ms var(--ease-out) both;
+  }
+  @keyframes card-transition-sheen {
+    to {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes card-detail-enter {
+    from {
+      opacity: 0;
+      transform: translateY(0.65rem) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes card-detail-backdrop {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   /* Invitation cover */
@@ -2941,14 +3828,6 @@ html[data-page-hidden="true"] *::after {
     color: var(--color-silver-600);
     font-size: 0.93rem;
   }
-  .friendly-gift-details {
-    margin-top: 1rem;
-    padding: 0.5rem 1rem 1rem;
-    border: 1px solid rgb(74 14 30 / 0.16);
-  }
-  .friendly-gift-details .gift-details {
-    padding: 1rem;
-  }
   .timeline-embedded {
     max-width: 46rem;
     margin: 4rem auto 0;
@@ -3234,14 +4113,70 @@ html[data-page-hidden="true"] *::after {
     transform: translate3d(0, 0, 0);
   }
 }
-@keyframes gift-details-reveal {
+@keyframes gift-dialog-enter {
   from {
     opacity: 0;
-    transform: translateY(0.5rem);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
+  }
+}
+@keyframes gift-dialog-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes gift-dialog-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gift-dialog-backdrop-exit {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes entourage-dialog-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes entourage-dialog-exit {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes entourage-dialog-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes entourage-dialog-backdrop-exit {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes entourage-page-enter {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
   }
 }
 @keyframes calendar-heart-bounce {
@@ -3299,6 +4234,28 @@ html[data-page-hidden="true"] *::after {
   .splash-content {
     transition: opacity 180ms linear;
   }
+  .card-transition-clone::after {
+    animation: none;
+  }
+  .event-dialog,
+  .event-dialog::backdrop,
+  .gift-dialog,
+  .gift-dialog::backdrop,
+  .entourage-dialog,
+  .entourage-dialog::backdrop,
+  .entourage-dialog.is-closing,
+  .entourage-dialog.is-closing::backdrop,
+  dialog.lightbox,
+  dialog.lightbox::backdrop {
+    animation-duration: 0.01ms;
+  }
+  .entourage-invitation-card,
+  .entourage-invitation-action {
+    transition-duration: 0.01ms;
+  }
+  .journey-map-airplane animateMotion {
+    display: none !important;
+  }
 }
 
 @media (min-width: 768px) {
@@ -3314,10 +4271,12 @@ html[data-page-hidden="true"] *::after {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1rem, 2vw, 1.5rem);
   }
+  .gift-payment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .entourage-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .entourage-card-principal-sponsors .entourage-groups,
   .entourage-groups-invitation-page-one {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3332,31 +4291,28 @@ html[data-page-hidden="true"] *::after {
     padding-top: 0.8rem;
     border-top: 1px solid rgb(74 14 30 / 0.14);
   }
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-groom .entourage-list,
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-bride .entourage-list {
+  .entourage-groups-invitation-page-one .entourage-group-groom-s-parents .entourage-list,
+  .entourage-groups-invitation-page-one .entourage-group-bride-s-parents .entourage-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem;
   }
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-groom .entourage-list,
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-bride .entourage-list {
+  .entourage-groups-invitation-page-one .entourage-group-groom-s-parents .entourage-list,
+  .entourage-groups-invitation-page-one .entourage-group-bride-s-parents .entourage-list {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem;
   }
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-groom,
-  .entourage-groups-invitation-page-one .entourage-group.entourage-group-parents-of-the-bride {
+  .entourage-groups-invitation-page-one .entourage-group-groom-s-parents,
+  .entourage-groups-invitation-page-one .entourage-group.entourage-group-bride-s-parents {
     padding-top: 0;
     padding-bottom: 0.55rem;
     border-top: 0;
   }
-  .entourage-groups-invitation-page-one .entourage-group-parents-of-the-bride {
+  .entourage-groups-invitation-page-one .entourage-group-bride-s-parents {
     padding-left: 0;
     border-left: 0;
   }
-  .entourage-card-principal-sponsors .entourage-group + .entourage-group {
-    padding-top: 0;
-    border-top: 0;
-    border-left: 1px solid rgb(74 14 30 / 0.17);
-    padding-left: clamp(1rem, 3vw, 1.6rem);
+  .entourage-secondary-sponsors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .entourage-secondary-honors {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3377,22 +4333,57 @@ html[data-page-hidden="true"] *::after {
   .entourage-secondary-flower-girls .entourage-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .entourage-card-secondary-sponsors .entourage-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.25rem;
-  }
   .event-dialog-inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: stretch;
   }
-  .event-image-large {
-    height: 100%;
-    min-height: 100%;
-    aspect-ratio: auto;
-    border-right: 1px solid var(--line);
+  .event-dialog-map {
+    border-right: 1px solid rgb(189 191 196 / 0.32);
     border-bottom: 0;
   }
   .event-dialog-content {
     align-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .journey-map-caption {
+    align-items: flex-start;
+  }
+  .journey-map-caption > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .journey-map-info-card {
+    right: 0.4rem;
+    bottom: 0.4rem;
+    left: 0.4rem;
+    padding: 0.7rem;
+  }
+  .event-dialog-map {
+    padding: 0.85rem;
+    border-right: 0;
+    border-bottom: 1px solid rgb(189 191 196 / 0.32);
+  }
+  .event-dialog-map .journey-map-stage {
+    aspect-ratio: 1.25;
+    min-height: 15rem;
+  }
+  .event-dialog-map .journey-map-caption {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--color-ivory);
+  }
+  .journey-map-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .journey-map-zoom-controls {
+    width: 100%;
+  }
+  .journey-map-reset {
+    flex: 1;
   }
 }

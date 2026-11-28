@@ -24,7 +24,7 @@ The invitation celebrates their wedding on **April 23, 2027** in **Antipolo, Riz
 - Personalized greeting from the URL's `name` query parameter, safely sanitized before display
 - Journey-inspired animated hero with a globe, compass, route, and airplane
 - Our Story timeline and user-controlled four-photo airplane slideshow
-- Ceremony and Reception event cards with accessible detail dialogs and configurable Google Maps links
+- Ceremony and Reception event cards with an interactive illustrated map inside their accessible detail dialogs and configurable Google Maps links
 - Our Story, Entourage, Dress Code, and Timeline
 - Local-time countdown and accessible April 2027 calendar highlighting April 23
 - Immediate public wishes and prayers with private author tokens and a protected owner dashboard

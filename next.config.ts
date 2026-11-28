@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   assetPrefix: basePath || undefined,
+  experimental: { agentUpgrade: "security" },
   images: { unoptimized: true },
   trailingSlash: true,
 };

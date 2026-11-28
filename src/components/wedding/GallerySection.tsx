@@ -32,6 +32,7 @@ export function GallerySection() {
               <button
                 type="button"
                 className="tile"
+                data-card-transition
                 onClick={() => open(i)}
                 aria-label={`${g.title}. ${g.description} Open larger view.`}
               >

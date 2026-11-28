@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SplashScreen } from "@/components/SplashScreen";
+import { CardTransition } from "@/components/wedding/CardTransition";
 import { asset } from "@/lib/assets";
 
 const display = localFont({
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${label.variable} ${body.variable}`}>
       <body>
         <SmoothScroll />
+        <CardTransition />
         <SplashScreen>{children}</SplashScreen>
       </body>
     </html>
