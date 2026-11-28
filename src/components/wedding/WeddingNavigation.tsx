@@ -6,6 +6,8 @@ import { navLinks } from "@/lib/wedding";
 import { scrollToId } from "@/lib/scroll";
 import { getSupabaseClient } from "@/lib/supabase";
 import { useWishAuth } from "@/components/wishes/WishAuth";
+import { WeddingLogo } from "@/components/hero/WeddingLogo";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 export function WeddingNavigation() {
   const [open, setOpen] = useState(false);
@@ -59,7 +61,7 @@ export function WeddingNavigation() {
       >
         <a
           href="#top"
-          className="display text-2xl tracking-wide"
+          className="nav-brand"
           aria-label="Fritz and Princess — back to top"
           onClick={(e) => {
             e.preventDefault();
@@ -68,46 +70,48 @@ export function WeddingNavigation() {
             window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
           }}
         >
-          F<span className="text-silver-300 italic">&amp;</span>P
+          <WeddingLogo tone="light" className="nav-brand-mark" />
         </a>
 
-        <ul className="hidden items-center xl:flex">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <a href={`#${link.id}`} className="nav-link" onClick={go(link.id)}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-          {isOwner ? (
-            <li>
-              <Link href="/owner/wishes/" className="nav-link inline-flex items-center gap-2">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  className="h-3.5 w-3.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.3"
-                >
-                  <rect x="3" y="7" width="10" height="7" rx="1" />
-                  <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
-                </svg>
-                Owner Control
-              </Link>
-            </li>
-          ) : null}
-        </ul>
-
-        <button
-          type="button"
-          className="label flex min-h-11 items-center gap-2 border border-silver-400 px-4 xl:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="nav-actions">
+          <ul className="hidden items-center xl:flex">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <a href={`#${link.id}`} className="nav-link" onClick={go(link.id)}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            {isOwner ? (
+              <li>
+                <Link href="/owner/wishes/" className="nav-link inline-flex items-center gap-2">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                  >
+                    <rect x="3" y="7" width="10" height="7" rx="1" />
+                    <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+                  </svg>
+                  Owner Control
+                </Link>
+              </li>
+            ) : null}
+          </ul>
+          <ScrollProgress />
+          <button
+            type="button"
+            className="label flex min-h-11 items-center gap-2 border border-silver-400 px-4 xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </nav>
 
       {open ? (

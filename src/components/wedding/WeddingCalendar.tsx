@@ -26,7 +26,7 @@ export function WeddingCalendar() {
       narrow
     >
       <Reveal>
-        <div className="calendar-card">
+        <div className="calendar-card" data-pointer-card>
           <table className="wedding-calendar">
             <caption className="sr-only">
               April 2027 calendar with the wedding date highlighted
@@ -67,7 +67,10 @@ export function WeddingCalendar() {
               ))}
             </tbody>
           </table>
-          <p className="calendar-caption label">Our wedding day · April 23, 2027</p>
+          <p className="calendar-caption label">
+            <span>Our wedding day</span>
+            <span>April 23, 2027</span>
+          </p>
         </div>
       </Reveal>
     </Section>

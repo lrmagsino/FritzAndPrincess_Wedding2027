@@ -66,6 +66,7 @@ export function WeddingCountdown() {
             <div
               key={key}
               className={`countdown-unit${key === "seconds" ? " countdown-unit-seconds" : ""}`}
+              data-pointer-card
             >
               <dt className="label">{label}</dt>
               <dd className="countdown-value">

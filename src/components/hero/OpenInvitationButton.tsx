@@ -10,7 +10,7 @@ export function OpenInvitationButton({
   className = "",
 }: OpenInvitationButtonProps) {
   return (
-    <button type="button" className={`btn ${className}`.trim()} onClick={onClick}>
+    <button type="button" className={`btn ${className}`.trim()} data-magnetic onClick={onClick}>
       {label}
     </button>
   );

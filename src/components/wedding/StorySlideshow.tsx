@@ -207,6 +207,22 @@ export function StorySlideshow() {
           onPointerCancel={() => {
             pointerStart.current = null;
           }}
+          onPointerMove={(event) => {
+            if (reducedMotion || event.pointerType !== "mouse") return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            event.currentTarget.style.setProperty(
+              "--story-x",
+              `${(((event.clientX - rect.left) / rect.width - 0.5) * 10).toFixed(2)}px`,
+            );
+            event.currentTarget.style.setProperty(
+              "--story-y",
+              `${(((event.clientY - rect.top) / rect.height - 0.5) * 8).toFixed(2)}px`,
+            );
+          }}
+          onPointerLeave={(event) => {
+            event.currentTarget.style.setProperty("--story-x", "0px");
+            event.currentTarget.style.setProperty("--story-y", "0px");
+          }}
         >
           <Image
             key={photo.src}

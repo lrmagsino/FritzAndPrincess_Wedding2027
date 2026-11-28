@@ -2,8 +2,10 @@ import { WeddingLogo } from "./WeddingLogo";
 
 export function SplashLogoArtwork() {
   return (
-    <span className="splash-logo-scene">
-      <WeddingLogo variant="full" tone="light" className="splash-logo" />
+    <div className="splash-logo-scene">
+      <WeddingLogo tone="light" className="splash-logo" />
+      <p className="display splash-wordmark">Fritz &amp; Princess</p>
+      <p className="label splash-wedding-wordmark">Wedding</p>
       <svg
         className="splash-logo-effects"
         viewBox="0 0 1164 901"
@@ -70,7 +72,7 @@ export function SplashLogoArtwork() {
           <circle cx="582" cy="833" r="3" />
         </g>
       </svg>
-    </span>
+    </div>
   );
 }
 

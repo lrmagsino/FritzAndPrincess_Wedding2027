@@ -125,34 +125,34 @@ export function GiftSection({ inline = false }: { inline?: boolean }) {
             Thank you for your love and generosity.
           </p>
           <div className="gift-payment-grid">
-            <article className="gift-payment-card">
+            <article className="gift-payment-card" data-pointer-card>
               <h3 className="display">Maya</h3>
               <p className="gift-payment-instruction">
                 Scan the QR code or use the account details below.
               </p>
               <div className="gift-qr-frame">
                 <Image
-                  src={asset("/gifts/maya-qr.png")}
-                  alt="Maya payment QR code with a masked mobile number."
-                  width={768}
-                  height={932}
+                  src={asset("/gifts/maya-qr-code.png")}
+                  alt="Maya payment QR code."
+                  width={456}
+                  height={456}
                   sizes="(max-width: 640px) 84vw, (max-width: 900px) 42vw, 360px"
                   unoptimized
                   className="gift-qr-image"
                 />
               </div>
             </article>
-            <article className="gift-payment-card">
+            <article className="gift-payment-card" data-pointer-card>
               <h3 className="display">BPI</h3>
               <p className="gift-payment-instruction">
                 Scan the QR code or use the account details below.
               </p>
               <div className="gift-qr-frame">
                 <Image
-                  src={asset("/gifts/bpi-qr.png")}
+                  src={asset("/gifts/bpi-qr-code.png")}
                   alt="BPI InstaPay payment QR code for wedding gift payments."
-                  width={768}
-                  height={862}
+                  width={321}
+                  height={321}
                   sizes="(max-width: 640px) 84vw, (max-width: 900px) 42vw, 360px"
                   unoptimized
                   className="gift-qr-image"
@@ -174,6 +174,21 @@ export function GiftSection({ inline = false }: { inline?: boolean }) {
                     ? "Could not copy automatically. You can select and copy the account number above."
                     : ""}
               </p>
+            </article>
+            <article className="gift-payment-card" data-pointer-card>
+              <h3 className="display">GCash</h3>
+              <p className="gift-payment-instruction">Scan this QR code with GCash.</p>
+              <div className="gift-qr-frame">
+                <Image
+                  src={asset("/gifts/gcash-qr-code.png")}
+                  alt="GCash payment QR code."
+                  width={365}
+                  height={365}
+                  sizes="(max-width: 640px) 84vw, (max-width: 900px) 42vw, 28vw"
+                  unoptimized
+                  className="gift-qr-image"
+                />
+              </div>
             </article>
           </div>
           <footer className="gift-dialog-footer">

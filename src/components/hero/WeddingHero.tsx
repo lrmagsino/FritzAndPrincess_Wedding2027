@@ -10,6 +10,7 @@ import { AnimatedCompass } from "./AnimatedCompass";
 import { TravelRoute } from "./TravelRoute";
 import { FlyingAirplane } from "./FlyingAirplane";
 import { HeartPin } from "./HeartPin";
+import { WeddingLogo } from "./WeddingLogo";
 
 const START_PROGRESS = 0.08;
 const REDUCED_PROGRESS = 0.55;
@@ -157,9 +158,7 @@ export function WeddingHero() {
       </svg>
 
       <div className="hero-content">
-        <p className="hero-monogram enter" aria-hidden="true">
-          F<span>&amp;</span>P
-        </p>
+        <WeddingLogo tone="light" className="hero-monogram-image enter" />
         <h1
           id="hero-title"
           className="display hero-title enter"

@@ -11,4 +11,4 @@
 | Heart and pin      | The destination is each other             |
 | Wishes and prayers | The love and support of their guests      |
 
-The look is derived from the couple's F&P logo: a high-contrast serif monogram, a compass at left, a globe at right, and an airplane trailing a swoosh between them. The site is minimal and refined. It avoids gold, bright colours, florals, heavy glow, and script fonts.
+The couple's F&P logo is a high-contrast intertwined serif monogram. Compass, globe, airplane, and route motifs remain separate, subtle travel-inspired elements of the website. The site is minimal and refined. It avoids gold, bright colours, florals, heavy glow, and script fonts.

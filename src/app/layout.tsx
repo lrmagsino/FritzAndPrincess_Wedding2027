@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { SplashScreen } from "@/components/SplashScreen";
 import { CardTransition } from "@/components/wedding/CardTransition";
+import { PointerEffects } from "@/components/PointerEffects";
 import { asset } from "@/lib/assets";
 
 const display = localFont({
@@ -49,11 +50,11 @@ export const metadata: Metadata = {
         url: asset("/brand/og-image.png"),
         width: 1200,
         height: 630,
-        alt: "Fritz & Princess wedding monogram",
+        alt: "Fritz & Princess intertwined F and P monogram.",
       },
     ],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [asset("/brand/og-image.png")] },
 };
 
 export const viewport: Viewport = {
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll />
         <CardTransition />
+        <PointerEffects />
         <SplashScreen>{children}</SplashScreen>
       </body>
     </html>

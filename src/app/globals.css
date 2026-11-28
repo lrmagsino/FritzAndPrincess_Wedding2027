@@ -106,6 +106,123 @@ main#main > section[id]:not(.hero) > * {
   position: relative;
   z-index: 2;
 }
+.scroll-progress {
+  position: relative;
+  display: inline-flex;
+  min-width: 6rem;
+  flex: 0 0 auto;
+  height: 2.1rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(189 191 196 / 0.45);
+  border-radius: 999px;
+  background: rgb(43 6 16 / 0.94);
+  box-shadow: 0 0.2rem 0.8rem rgb(43 6 16 / 0.18);
+  color: var(--color-ivory);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+.nav-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(0.45rem, 1vw, 0.8rem);
+}
+.nav-actions > ul {
+  margin: 0;
+}
+.scroll-progress-track {
+  position: relative;
+  width: 1.6rem;
+  height: 0.22rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(189 191 196 / 0.28);
+}
+.scroll-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-silver-300);
+  box-shadow: 0 0 0.45rem rgb(189 191 196 / 0.65);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+.scroll-progress-direction {
+  width: 0.72rem;
+  height: 0.72rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: var(--color-silver-300);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transition: transform 220ms var(--ease-out);
+}
+.scroll-progress[data-direction="down"] .scroll-progress-direction {
+  transform: rotate(180deg);
+}
+.scroll-progress-value {
+  min-width: 2.1rem;
+  color: var(--color-ivory);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1;
+  text-align: right;
+}
+.pointer-spotlight {
+  --pointer-x: -100px;
+  --pointer-y: -100px;
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(205 184 154 / 0.1) 0,
+    rgb(205 184 154 / 0.045) 34%,
+    transparent 68%
+  );
+  transform: translate3d(calc(var(--pointer-x) - 9rem), calc(var(--pointer-y) - 9rem), 0);
+  pointer-events: none;
+  will-change: transform;
+}
+[data-pointer-card] {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+[data-pointer-card]::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    16rem circle at var(--pointer-x) var(--pointer-y),
+    rgb(205 184 154 / 0.16),
+    transparent 68%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+[data-pointer-card][data-pointer-inside="true"]::after {
+  opacity: 1;
+}
+[data-magnetic] {
+  --magnetic-x: 0px;
+  --magnetic-y: 0px;
+  transform: translate3d(var(--magnetic-x), var(--magnetic-y), 0);
+  transition: transform 180ms var(--spring);
+}
 .journey-atmosphere {
   --journey-grid: rgb(189 191 196 / 0.08);
   --journey-map-soft: rgb(189 191 196 / 0.07);
@@ -1138,6 +1255,9 @@ html[data-page-hidden="true"] *::after {
   .journey-map-panel[data-motion="on"] .journey-map-sparkles {
     animation: journey-map-sparkle 3s ease-in-out infinite alternate;
   }
+  .journey-map-route-traveler {
+    filter: drop-shadow(0 0.2rem 0.22rem rgb(43 6 16 / 0.28));
+  }
   .journey-map-marker {
     position: absolute;
     z-index: 2;
@@ -1151,6 +1271,27 @@ html[data-page-hidden="true"] *::after {
     cursor: pointer;
     font: inherit;
     transform: translate(-50%, -50%);
+  }
+  .journey-map-marker::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 1.25rem;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid rgb(163 48 74 / 0.58);
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    pointer-events: none;
+  }
+  .journey-map-marker:hover::before,
+  .journey-map-marker.is-selected::before {
+    animation: journey-map-marker-ripple 1.8s ease-out infinite;
+  }
+  .journey-map-marker:focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 0.25rem;
   }
   .journey-map-marker-pin {
     display: grid;
@@ -1444,6 +1585,17 @@ html[data-page-hidden="true"] *::after {
     55% {
       opacity: 1;
       transform: rotate(-45deg) scale(1.12);
+    }
+  }
+  @keyframes journey-map-marker-ripple {
+    0% {
+      opacity: 0.65;
+      transform: translate(-50%, -50%) scale(0.55);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.45);
     }
   }
   @keyframes journey-map-info-arrive {
@@ -2385,21 +2537,13 @@ html[data-page-hidden="true"] *::after {
     padding: calc(var(--nav-h) + 1rem) 1.25rem 2.5rem;
     text-align: center;
   }
-  .hero-monogram {
-    margin: 0 0 0.5rem;
-    color: var(--color-warm-white);
-    font-family: var(--font-display);
-    font-size: clamp(7rem, 20vw, 13rem);
-    font-weight: 500;
-    letter-spacing: -0.09em;
-    line-height: 0.75;
-    text-shadow: 0 0 1.1rem rgb(244 237 227 / 0.12);
-  }
-  .hero-monogram span {
-    padding: 0 0.025em;
-    color: var(--color-silver-300);
-    font-size: 0.72em;
-    font-style: italic;
+  .hero-monogram-image {
+    display: block;
+    width: auto;
+    height: clamp(9rem, 24vw, 15rem);
+    max-width: min(76vw, 15rem);
+    margin: 0 auto 0.5rem;
+    object-fit: contain;
   }
   .scroll-prompt {
     display: flex;
@@ -2502,6 +2646,16 @@ html[data-page-hidden="true"] *::after {
   .nav a,
   .nav button {
     color: var(--color-ivory);
+  }
+  .nav-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+  .nav-brand-mark {
+    display: block;
+    width: auto;
+    height: 3rem;
   }
   .nav-link {
     padding: 0.4rem 0.32rem;
@@ -2832,6 +2986,8 @@ html[data-page-hidden="true"] *::after {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transform: translate3d(var(--story-x, 0), var(--story-y, 0), 0) scale(1.015);
+    transition: transform 420ms var(--ease-out);
     pointer-events: none;
     user-select: none;
   }
@@ -3148,10 +3304,16 @@ html[data-page-hidden="true"] *::after {
     animation: splash-content-arrive 1s 0.28s var(--ease-out) both;
   }
   .splash-logo {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 50%;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: auto;
+    height: 72%;
+    max-width: min(76vw, 17rem);
     object-fit: contain;
+    transform: translateX(-50%);
     animation: splash-breathe 8s ease-in-out 1.3s infinite;
     transition: filter 0.7s ease;
   }
@@ -3162,8 +3324,45 @@ html[data-page-hidden="true"] *::after {
     animation-play-state: paused;
     filter: drop-shadow(0 0 0.5rem rgb(244 237 227 / 0.18));
   }
+  .splash-wordmark {
+    position: absolute;
+    z-index: 2;
+    top: 73%;
+    right: 0;
+    left: 0;
+    margin: 0;
+    color: var(--color-ivory);
+    font-size: clamp(1.2rem, 4vw, 2.3rem);
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .splash-wedding-wordmark {
+    position: absolute;
+    z-index: 2;
+    top: 87%;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    margin: 0;
+    color: var(--color-silver-300);
+    font-size: 0.62rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+  }
+  .splash-wedding-wordmark::before,
+  .splash-wedding-wordmark::after {
+    width: clamp(2rem, 7vw, 4rem);
+    height: 1px;
+    background: var(--color-silver-400);
+    content: "";
+  }
   .splash-logo-effects {
     position: absolute;
+    z-index: 1;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -3491,6 +3690,8 @@ html[data-page-hidden="true"] *::after {
     animation: calendar-heart-bounce 1.8s ease-in-out infinite;
   }
   .calendar-caption {
+    display: grid;
+    gap: 0.2rem;
     margin: 1.5rem 0 0;
     color: var(--color-burgundy-700);
     text-align: center;
@@ -3940,10 +4141,10 @@ html[data-page-hidden="true"] *::after {
 @keyframes splash-breathe {
   0%,
   100% {
-    transform: scale(1);
+    transform: translateX(-50%) scale(1);
   }
   50% {
-    transform: scale(1.015);
+    transform: translateX(-50%) scale(1.015);
   }
 }
 @keyframes splash-fade-in {
@@ -4253,6 +4454,16 @@ html[data-page-hidden="true"] *::after {
   .entourage-invitation-action {
     transition-duration: 0.01ms;
   }
+  .pointer-spotlight,
+  [data-pointer-card]::after {
+    display: none;
+  }
+  [data-magnetic] {
+    transform: none;
+  }
+  .story-slide-image {
+    transform: none;
+  }
   .journey-map-airplane animateMotion {
     display: none !important;
   }
@@ -4272,7 +4483,7 @@ html[data-page-hidden="true"] *::after {
     gap: clamp(1rem, 2vw, 1.5rem);
   }
   .gift-payment-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .entourage-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -4296,6 +4507,7 @@ html[data-page-hidden="true"] *::after {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem;
   }
+
   .entourage-groups-invitation-page-one .entourage-group-groom-s-parents .entourage-list,
   .entourage-groups-invitation-page-one .entourage-group-bride-s-parents .entourage-list {
     grid-template-columns: minmax(0, 1fr);
@@ -4343,6 +4555,15 @@ html[data-page-hidden="true"] *::after {
   }
   .event-dialog-content {
     align-self: center;
+  }
+}
+
+@media (min-width: 1100px) {
+  .gift-dialog {
+    width: min(94vw, 72rem);
+  }
+  .gift-payment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

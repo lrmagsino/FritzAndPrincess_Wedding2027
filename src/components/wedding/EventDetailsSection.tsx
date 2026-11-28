@@ -227,6 +227,7 @@ export function EventDetailsSection() {
                 type="button"
                 className="event-card"
                 data-card-transition
+                data-pointer-card
                 onClick={() => openDetails(event)}
                 disabled={Boolean(flight) || Boolean(activeEvent)}
                 aria-label={`View ${event.title} details`}

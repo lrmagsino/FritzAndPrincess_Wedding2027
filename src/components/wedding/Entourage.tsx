@@ -120,6 +120,15 @@ export function Entourage() {
         onClick={(event) => {
           if (event.target === event.currentTarget) closeDetails();
         }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            changePage(activePage - 1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            changePage(activePage + 1);
+          }
+        }}
         onClose={() => {
           setIsOpen(false);
           setIsClosing(false);

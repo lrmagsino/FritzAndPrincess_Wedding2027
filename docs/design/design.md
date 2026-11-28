@@ -27,7 +27,7 @@ Fonts are self-hosted from `src/app/fonts` via `next/font/local`.
 
 ## Logo
 
-Assets in `public/brand`: `princess-fritz-logo.png` (burgundy and silver, transparent, for ivory backgrounds), `princess-fritz-logo-light.png` (ivory and silver, for burgundy backgrounds), `princess-fritz-monogram-light.png` (F&P mark for the hero), `og-image.png` (social preview). All are genuinely transparent except the social preview. Use `WeddingLogo`; never place the burgundy logo on burgundy.
+The submitted F&P monogram is stored in `public/brand/fp-monogram-source.png`. `princess-fritz-logo.png` is its transparent dark variant for light backgrounds; `princess-fritz-logo-light.png` is the ivory variant for burgundy backgrounds. `og-image.png` is the matching social preview and `src/app/icon.png` is the app icon. Use `WeddingLogo` to select the correct contrast variant.
 
 ## Travel elements
 

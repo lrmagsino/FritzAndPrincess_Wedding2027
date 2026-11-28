@@ -1,6 +1,13 @@
 "use client";
 
-import { useId, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type WheelEvent as ReactWheelEvent,
+} from "react";
 import { getGoogleMapsSearchUrl, getValidMapUrl } from "@/lib/maps";
 import { useReducedMotion } from "@/lib/motion";
 import { weddingEvents } from "@/lib/wedding";
@@ -176,6 +183,21 @@ function MapArtwork({
         strokeLinecap="round"
         clipPath={`url(#${id}-route-clip)`}
       />
+      {animated ? (
+        <g className="journey-map-route-traveler">
+          <animateMotion dur="7s" begin="1.1s" repeatCount="indefinite" path={routePath} />
+          <circle r="7" fill="#FBF8F3" stroke="#A3304A" strokeWidth="3" />
+          <circle r="13" fill="none" stroke="#A3304A" strokeWidth="2" opacity="0.34">
+            <animate attributeName="r" values="8;16;8" dur="1.8s" repeatCount="indefinite" />
+            <animate
+              attributeName="opacity"
+              values="0.5;0;0.5"
+              dur="1.8s"
+              repeatCount="indefinite"
+            />
+          </circle>
+        </g>
+      ) : null}
 
       <g
         className="journey-map-church"
@@ -301,7 +323,48 @@ export function VenueIllustratedMap({
   };
 
   const changeZoom = (change: number) => {
-    setZoom((current) => Math.min(1.7, Math.max(1, current + change)));
+    setZoom((current) => {
+      const nextZoom = Math.min(1.7, Math.max(1, current + change));
+      if (nextZoom === 1) setPan({ x: 0, y: 0 });
+      return nextZoom;
+    });
+  };
+
+  const onWheel = (wheelEvent: ReactWheelEvent<HTMLDivElement>) => {
+    if (!expanded) return;
+    wheelEvent.preventDefault();
+    changeZoom(wheelEvent.deltaY < 0 ? 0.12 : -0.12);
+  };
+
+  const onStageKeyDown = (keyboardEvent: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!expanded) return;
+    const step = 24;
+    if (keyboardEvent.key === "+" || keyboardEvent.key === "=") {
+      keyboardEvent.preventDefault();
+      changeZoom(0.12);
+      return;
+    }
+    if (keyboardEvent.key === "-") {
+      keyboardEvent.preventDefault();
+      changeZoom(-0.12);
+      return;
+    }
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(keyboardEvent.key)) return;
+    keyboardEvent.preventDefault();
+    setPan((current) => ({
+      x:
+        keyboardEvent.key === "ArrowLeft"
+          ? current.x + step
+          : keyboardEvent.key === "ArrowRight"
+            ? current.x - step
+            : current.x,
+      y:
+        keyboardEvent.key === "ArrowUp"
+          ? current.y + step
+          : keyboardEvent.key === "ArrowDown"
+            ? current.y - step
+            : current.y,
+    }));
   };
 
   const onPointerDown = (pointerEvent: ReactPointerEvent<HTMLDivElement>) => {
@@ -372,8 +435,11 @@ export function VenueIllustratedMap({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
+        onWheel={onWheel}
+        onKeyDown={onStageKeyDown}
         role="group"
         aria-label="Illustrated map connecting the ceremony and reception venues"
+        tabIndex={expanded ? 0 : -1}
       >
         <div className="journey-map-world" style={{ transform: stageTransform }}>
           <MapArtwork

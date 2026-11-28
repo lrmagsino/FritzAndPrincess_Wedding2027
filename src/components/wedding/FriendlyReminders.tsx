@@ -14,26 +14,26 @@ export function FriendlyReminders() {
     >
       <div className="friendly-reminder-grid">
         <Reveal>
-          <article className="friendly-reminder-card">
+          <article className="friendly-reminder-card" data-pointer-card>
             <h3 className="display">Adults-Only Affair</h3>
             <p>{friendlyReminders.adultsOnly}</p>
           </article>
         </Reveal>
         <Reveal className="friendly-gift-reminder" delay={70}>
-          <article className="friendly-reminder-card friendly-gift-reminder-card">
+          <article className="friendly-reminder-card friendly-gift-reminder-card" data-pointer-card>
             <h3 className="display">Gifts</h3>
             <p>{friendlyReminders.gifts}</p>
             <GiftSection inline />
           </article>
         </Reveal>
         <Reveal delay={140}>
-          <article className="friendly-reminder-card">
+          <article className="friendly-reminder-card" data-pointer-card>
             <h3 className="display">Plus Ones</h3>
             <p>{friendlyReminders.plusOnes}</p>
           </article>
         </Reveal>
         <Reveal delay={210}>
-          <article className="friendly-reminder-card">
+          <article className="friendly-reminder-card" data-pointer-card>
             <h3 className="display">Dress Code &amp; Attire</h3>
             <div className="friendly-attire-group">
               <h4 className="label">Principal Sponsors</h4>
